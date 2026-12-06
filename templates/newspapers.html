@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Newspapers | Newspaper Billing</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+            color: #263248;
+            padding: 35px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .header h1 {
+            color: #172b4d;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #778197;
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: white;
+            background: #172b4d;
+            padding: 12px 20px;
+            border-radius: 7px;
+        }
+
+        .form-section, .table-section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #172b4d;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dce1eb;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #315b9b;
+        }
+
+        button {
+            background: #172b4d;
+            color: white;
+            border: none;
+            padding: 13px 24px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #294c7d;
+        }
+
+        .message {
+            background: #e8f7ed;
+            color: #18743a;
+            padding: 13px;
+            border-radius: 7px;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        th {
+            background: #f4f6fb;
+            color: #172b4d;
+        }
+
+        .status {
+            color: #168044;
+            font-weight: bold;
+        }
+
+        .edit-btn {
+            display: inline-block;
+            background: #315b9b;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        .edit-btn:hover {
+            background: #172b4d;
+        }
+
+        .empty {
+            text-align: center;
+            color: #8992a3;
+            padding: 25px;
+        }
+
+        @media (max-width: 650px) {
+            body {
+                padding: 15px;
+            }
+
+            .table-section {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div>
+            <h1>Newspaper Management</h1>
+            <p>Add and manage newspaper names and monthly prices.</p>
+        </div>
+
+        <a href="/dashboard" class="back-link">← Dashboard</a>
+    </div>
+
+    {% if message %}
+        <div class="message">{{ message }}</div>
+    {% endif %}
+
+    <!-- ADD NEWSPAPER FORM -->
+
+    <div class="form-section">
+
+        <h2>Add New Newspaper</h2>
+
+        <form method="POST" action="/newspapers">
+
+            <div class="form-group">
+                <label>Newspaper Name</label>
+
+                <input
+                    type="text"
+                    name="newspaper_name"
+                    placeholder="Example: Times of India"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label>Monthly Price (₹)</label>
+
+                <input
+                    type="number"
+                    name="monthly_price"
+                    placeholder="Example: 200"
+                    min="0.01"
+                    step="0.01"
+                    required>
+            </div>
+
+            <button type="submit">+ Add Newspaper</button>
+
+        </form>
+
+    </div>
+
+    <!-- NEWSPAPER LIST -->
+
+    <div class="table-section">
+
+        <h2>Available Newspapers</h2>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Newspaper Name</th>
+                    <th>Monthly Price</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for newspaper in newspapers %}
+
+                <tr>
+                    <td>{{ newspaper[0] }}</td>
+
+                    <td>{{ newspaper[1] }}</td>
+
+                    <td>₹{{ newspaper[2] }}</td>
+
+                    <td class="status">{{ newspaper[3] }}</td>
+
+                    <td>
+                        <a
+                            href="{{ url_for('edit_newspaper', newspaper_id=newspaper[0]) }}"
+                            class="edit-btn">
+                            Edit
+                        </a>
+                    </td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="5" class="empty">
+                        No newspapers added yet.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery Areas | Newspaper Billing</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f6fb;
+            color: #142b4a;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .top a {
+            color: #245b91;
+            text-decoration: none;
+        }
+
+        .panel {
+            background: white;
+            padding: 25px;
+            margin-top: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 18px;
+            border: 1px solid #d8dce5;
+            border-radius: 7px;
+        }
+
+        button {
+            background: #142b4a;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #245b91;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: #f4f6fb;
+        }
+
+        .message {
+            color: #16834a;
+            margin-top: 15px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        .edit-btn, .view-btn {
+            display: inline-block;
+            color: white;
+            padding: 8px 13px;
+            border-radius: 6px;
+            text-decoration: none;
+            margin: 3px;
+        }
+
+        .edit-btn {
+            background: #245b91;
+        }
+
+        .view-btn {
+            background: #16834a;
+        }
+
+        .edit-btn:hover {
+            background: #142b4a;
+        }
+
+        .view-btn:hover {
+            background: #106638;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="top">
+        <div>
+            <h1>Delivery Areas</h1>
+            <p>Manage delivery locations and their customers.</p>
+        </div>
+
+        <a href="{{ url_for('dashboard') }}">← Back to Dashboard</a>
+    </div>
+
+    <div class="panel">
+
+        <h2>Add New Delivery Area</h2>
+
+        <form method="POST" action="{{ url_for('areas') }}">
+
+            <label>Area Name</label>
+            <input
+                type="text"
+                name="area_name"
+                placeholder="Enter area name"
+                required
+            >
+
+            <label>Description (Optional)</label>
+            <textarea
+                name="description"
+                placeholder="Enter area details"
+                rows="3"
+            ></textarea>
+
+            <button type="submit">+ Add Area</button>
+
+        </form>
+
+        {% if message %}
+            <p class="message">{{ message }}</p>
+        {% endif %}
+
+    </div>
+
+    <div class="panel">
+
+        <h2>Registered Delivery Areas</h2>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Area Name</th>
+                        <th>Description</th>
+                        <th>Created At</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for area in areas %}
+
+                    <tr>
+                        <td>{{ area[0] }}</td>
+                        <td>{{ area[1] }}</td>
+                        <td>{{ area[2] or '-' }}</td>
+                        <td>{{ area[3] }}</td>
+
+                        <td>
+                            <a
+                                href="{{ url_for('area_bills', area_id=area[0]) }}"
+                                class="view-btn"
+                            >
+                                View Customers
+                            </a>
+
+                            <a
+                                href="{{ url_for('edit_area', area_id=area[0]) }}"
+                                class="edit-btn"
+                            >
+                                Edit
+                            </a>
+                        </td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="5">No delivery areas found.</td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

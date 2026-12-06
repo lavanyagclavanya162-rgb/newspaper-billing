@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Owner Dashboard | Newspaper Billing</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">N</div>
+            <h2>Newspaper Billing</h2>
+        </div>
+
+        <div class="menu">
+
+            <a href="{{ url_for('dashboard') }}" class="active">
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('customers') }}">
+                Customers
+            </a>
+
+            <a href="{{ url_for('newspapers') }}">
+                Newspapers
+            </a>
+
+            <a href="{{ url_for('areas') }}">
+                Delivery Areas
+            </a>
+
+            <a href="{{ url_for('billing') }}">
+                Monthly Bills
+            </a>
+
+            <a href="{{ url_for('payments') }}">
+                Payment History
+            </a>
+
+        </div>
+
+        <div class="sidebar-footer">
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+
+        <!-- TOPBAR -->
+        <div class="topbar">
+
+            <div>
+                <h2>Dashboard</h2>
+                <p>Newspaper Business Management</p>
+            </div>
+
+            <div class="owner-info">
+
+                <div class="owner-avatar">O</div>
+
+                <div>
+                    <strong>{{ owner_name }}</strong>
+                    <small>Owner</small>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- WELCOME SECTION -->
+        <div class="welcome">
+
+            <h1>Welcome back, {{ owner_name }}!</h1>
+
+            <p>
+                Here's an overview of your newspaper business.
+            </p>
+
+        </div>
+
+
+        <!-- DASHBOARD CARDS -->
+        <div class="dashboard-cards">
+
+            <!-- TOTAL CUSTOMERS -->
+            <div class="card">
+
+                <div class="card-icon">👥</div>
+
+                <h3>Total Customers</h3>
+
+                <h1>{{ total_customers|default(0) }}</h1>
+
+                <p>Registered customers</p>
+
+                <a href="{{ url_for('customers') }}">
+                    View Customers →
+                </a>
+
+            </div>
+
+
+            <!-- NEWSPAPERS -->
+            <div class="card">
+
+                <div class="card-icon">📰</div>
+
+                <h3>Newspapers</h3>
+
+                <h1>{{ total_newspapers|default(0) }}</h1>
+
+                <p>Active newspaper types</p>
+
+                <a href="{{ url_for('newspapers') }}">
+                    Manage Newspapers →
+                </a>
+
+            </div>
+
+
+            <!-- DELIVERY AREAS -->
+            <div class="card">
+
+                <div class="card-icon">📍</div>
+
+                <h3>Delivery Areas</h3>
+
+                <h1>{{ total_areas|default(0) }}</h1>
+
+                <p>Registered delivery areas</p>
+
+                <a href="{{ url_for('areas') }}">
+                    Manage Areas →
+                </a>
+
+            </div>
+
+
+            <!-- MONTHLY COLLECTION -->
+            <div class="card">
+
+                <div class="card-icon">₹</div>
+
+                <h3>Monthly Collection</h3>
+
+                <h1>
+                    ₹{{ "%.2f"|format(monthly_collection|default(0)|float) }}
+                </h1>
+
+                <p>Payments received this month</p>
+
+                <a href="{{ url_for('payments') }}">
+                    View Payment History →
+                </a>
+
+            </div>
+
+
+            <!-- PENDING PAYMENTS -->
+            <div class="card">
+
+                <div class="card-icon">⏳</div>
+
+                <h3>Pending Payments</h3>
+
+                <h1>
+                    ₹{{ "%.2f"|format(pending_amount|default(0)|float) }}
+                </h1>
+
+                <p>Outstanding bill balance</p>
+
+                <a href="{{ url_for('billing') }}">
+                    View Bills →
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUICK ACTIONS -->
+        <div class="quick-section">
+
+            <h2>Quick Actions</h2>
+
+            <div class="quick-buttons">
+
+                <a href="{{ url_for('add_customer') }}">
+                    <button type="button">
+                        + Add Customer
+                    </button>
+                </a>
+
+                <a href="{{ url_for('customers') }}">
+                    <button type="button">
+                        View Customers
+                    </button>
+                </a>
+
+                <a href="{{ url_for('newspapers') }}">
+                    <button type="button">
+                        Manage Newspapers
+                    </button>
+                </a>
+
+                <a href="{{ url_for('areas') }}">
+                    <button type="button">
+                        Manage Delivery Areas
+                    </button>
+                </a>
+
+                <a href="{{ url_for('billing') }}">
+                    <button type="button">
+                        Generate Monthly Bills
+                    </button>
+                </a>
+
+                <a href="{{ url_for('payments') }}">
+                    <button type="button">
+                        Payment History
+                    </button>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

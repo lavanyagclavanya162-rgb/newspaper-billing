@@ -1,0 +1,171 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #f4f6fb;
+}
+
+.login-container {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+.login-left {
+    width: 50%;
+    background: #142b4a;
+    color: white;
+    padding: 55px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    background: white;
+    color: #142b4a;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.brand h2 {
+    font-size: 21px;
+}
+
+.welcome-text {
+    max-width: 480px;
+}
+
+.welcome-text h1 {
+    font-size: 42px;
+    line-height: 1.25;
+    margin-bottom: 22px;
+}
+
+.welcome-text p {
+    color: #d0d9e6;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.login-footer {
+    color: #b8c6d8;
+    font-size: 13px;
+}
+
+.login-right {
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.login-form {
+    width: 100%;
+    max-width: 400px;
+    background: white;
+    padding: 40px;
+    border-radius: 14px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+}
+
+.login-form h2 {
+    color: #142b4a;
+    font-size: 29px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.login-form label {
+    display: block;
+    margin-bottom: 8px;
+    color: #333;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.login-form input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d8dce5;
+    border-radius: 7px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    outline: none;
+}
+
+.login-form input:focus {
+    border-color: #245b91;
+}
+
+.login-form button {
+    width: 100%;
+    padding: 14px;
+    background: #142b4a;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.login-form button:hover {
+    background: #21466f;
+}
+
+.secure-text {
+    text-align: center;
+    color: #888;
+    font-size: 12px;
+    margin-top: 22px;
+}
+
+@media (max-width: 768px) {
+    .login-container {
+        flex-direction: column;
+    }
+
+    .login-left,
+    .login-right {
+        width: 100%;
+    }
+
+    .login-left {
+        min-height: 280px;
+        padding: 30px;
+    }
+
+    .welcome-text h1 {
+        font-size: 29px;
+        margin-top: 45px;
+    }
+
+    .login-form {
+        padding: 28px;
+    }
+}

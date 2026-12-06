@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Delivery Area | Newspaper Billing</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+
+<body>
+
+    <div class="main-content">
+
+        <h2>Edit Delivery Area</h2>
+
+        <form method="POST">
+
+            <div class="form-group">
+                <label for="area_name">Area Name</label>
+
+                <input
+                    type="text"
+                    id="area_name"
+                    name="area_name"
+                    value="{{ area[1] }}"
+                    placeholder="Enter area name"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description</label>
+
+                <textarea
+                    id="description"
+                    name="description"
+                    placeholder="Enter area description"
+                >{{ area[2] or '' }}</textarea>
+            </div>
+
+            <button type="submit">Update Area</button>
+
+            <a href="{{ url_for('areas') }}">Cancel</a>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

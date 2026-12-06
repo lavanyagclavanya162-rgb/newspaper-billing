@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Customer | Newspaper Billing</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+
+<body>
+
+    <div class="main-content">
+
+        <div class="topbar">
+            <div>
+                <h2>Add New Customer</h2>
+                <p>Register a newspaper delivery customer</p>
+            </div>
+
+            <a href="/dashboard">Back to Dashboard</a>
+        </div>
+
+        <form method="POST" action="/add_customer">
+
+            <h3>Customer Information</h3>
+
+            <label>Customer Name</label>
+            <input type="text" name="customer_name" required>
+
+            <label>Mobile Number</label>
+            <input type="tel" name="mobile_number" required>
+
+            <label>Address</label>
+            <textarea name="address" required></textarea>
+
+            <label>Delivery Area</label>
+            <select name="area_id" required>
+                <option value="">Select Area</option>
+
+                {% for area in areas %}
+                <option value="{{ area[0] }}">
+                    {{ area[1] }}
+                </option>
+                {% endfor %}
+
+            </select>
+
+            <label>Joining Date</label>
+            <input type="date" name="joining_date" required>
+
+            <h3>Select Newspapers</h3>
+
+            {% for paper in newspapers %}
+            <div>
+                <input type="checkbox"
+                       name="newspapers"
+                       value="{{ paper[0] }}">
+
+                {{ paper[1] }} - ₹{{ paper[2] }}/month
+            </div>
+            {% endfor %}
+
+            <br>
+
+            <button type="submit">Save Customer</button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

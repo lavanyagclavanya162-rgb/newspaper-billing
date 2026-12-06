@@ -1,0 +1,478 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Area-wise Bills | Newspaper Billing</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f6fb;
+            color: #142b4a;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .panel {
+            background: white;
+            padding: 25px;
+            margin-top: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d8dce5;
+            border-radius: 7px;
+            margin: 12px 0;
+        }
+
+        button {
+            background: #142b4a;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+            margin: 5px 5px 5px 0;
+        }
+
+        button:hover {
+            background: #245b91;
+        }
+
+        button:disabled {
+            background: #9aa5b5;
+            cursor: not-allowed;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 900px;
+        }
+
+        th, td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: #f4f6fb;
+        }
+
+        .whatsapp {
+            display: inline-block;
+            background: #16834a;
+            color: white;
+            padding: 9px 13px;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        .whatsapp:hover {
+            background: #106638;
+        }
+
+        .pending {
+            color: #c47713;
+            font-weight: bold;
+        }
+
+        .paid {
+            color: #16834a;
+            font-weight: bold;
+        }
+
+        .empty {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .note {
+            color: #65758b;
+            font-size: 13px;
+            margin-top: 15px;
+            line-height: 1.6;
+        }
+
+        .send-panel {
+            background: #f4f8ff;
+            border: 1px solid #dce7f7;
+            padding: 18px;
+            border-radius: 9px;
+            margin-bottom: 20px;
+        }
+
+        .send-panel p {
+            margin: 8px 0;
+        }
+
+        .select-label {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            white-space: nowrap;
+        }
+
+        input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            cursor: pointer;
+        }
+
+        #progress {
+            font-weight: bold;
+            color: #16834a;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 12px;
+                margin: 15px auto;
+            }
+
+            .panel {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="top">
+        <div>
+            <h1>Area-wise Customers & Bills</h1>
+            <p>View customers and share their latest bill through WhatsApp.</p>
+        </div>
+
+        <a href="{{ url_for('areas') }}">← Back to Areas</a>
+    </div>
+
+    <div class="panel">
+
+        <h2>Select Delivery Area</h2>
+
+        <form method="GET" action="{{ url_for('area_bills') }}">
+
+            <select name="area_id" required>
+                <option value="">Select an area</option>
+
+                {% for area in areas %}
+                <option
+                    value="{{ area[0] }}"
+                    {% if selected_area|string == area[0]|string %}selected{% endif %}
+                >
+                    {{ area[1] }}
+                </option>
+                {% endfor %}
+
+            </select>
+
+            <button type="submit">View Customers</button>
+
+        </form>
+
+    </div>
+
+    {% if selected_area %}
+
+    <div class="panel">
+
+        <h2>Customers in Selected Area</h2>
+
+        {% if customers %}
+
+        <div class="send-panel">
+
+            <label class="select-label">
+                <input type="checkbox" id="selectAll">
+                <strong>Select All Customers</strong>
+            </label>
+
+            <p>
+                Selected customers:
+                <strong id="selectedCount">0</strong>
+            </p>
+
+            <p id="progress">Opened: 0 / 0</p>
+
+            <button type="button" id="nextButton" disabled>
+                Open Next WhatsApp Bill
+            </button>
+
+            <button type="button" id="resetButton">
+                Reset Sending Progress
+            </button>
+
+            <p class="note">
+                Select customers and click Open Next WhatsApp Bill.
+                Send the prepared message in WhatsApp, return here,
+                and click the button again for the next customer.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Select</th>
+                        <th>Customer ID</th>
+                        <th>Customer Name</th>
+                        <th>Mobile</th>
+                        <th>Bill Month</th>
+                        <th>Total Bill</th>
+                        <th>Paid</th>
+                        <th>Balance</th>
+                        <th>WhatsApp</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for customer in customers %}
+
+                    <tr>
+
+                        <td>
+                            {% if customer[2] %}
+                            <input
+                                type="checkbox"
+                                class="customer-checkbox"
+                                data-whatsapp="https://wa.me/91{{ customer[2] }}?text={{ customer[8]|urlencode }}"
+                                aria-label="Select {{ customer[1] }}"
+                            >
+                            {% else %}
+                            —
+                            {% endif %}
+                        </td>
+
+                        <td>{{ customer[0] }}</td>
+
+                        <td>{{ customer[1] }}</td>
+
+                        <td>{{ customer[2] }}</td>
+
+                        <td>
+                            {% if customer[3] and customer[4] %}
+                                {{ month_names[customer[3]] }} {{ customer[4] }}
+                            {% else %}
+                                Not Generated
+                            {% endif %}
+                        </td>
+
+                        <td>₹{{ "%.2f"|format(customer[5]|float) }}</td>
+
+                        <td>₹{{ "%.2f"|format(customer[6]|float) }}</td>
+
+                        <td class="{% if customer[7] > 0 %}pending{% else %}paid{% endif %}">
+                            ₹{{ "%.2f"|format(customer[7]|float) }}
+                        </td>
+
+                        <td>
+
+                            {% if customer[2] %}
+
+                                <a
+                                    class="whatsapp"
+                                    target="_blank"
+                                    rel="noopener"
+                                    href="https://wa.me/91{{ customer[2] }}?text={{ customer[8]|urlencode }}"
+                                >
+                                    Send Bill
+                                </a>
+
+                            {% else %}
+
+                                No Mobile Number
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="9" class="empty">
+                            No active customers found in this area.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <p class="note">
+            WhatsApp opens with a prepared message. Review it and press Send.
+            This version assumes each customer number is a 10-digit Indian mobile number.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const selectAll = document.getElementById("selectAll");
+    const checkboxes = Array.from(
+        document.querySelectorAll(".customer-checkbox")
+    );
+
+    const selectedCount = document.getElementById("selectedCount");
+    const progress = document.getElementById("progress");
+    const nextButton = document.getElementById("nextButton");
+    const resetButton = document.getElementById("resetButton");
+
+    if (!selectAll || !nextButton) {
+        return;
+    }
+
+    let openedCustomers = new Set();
+
+    function getSelectedCustomers() {
+        return checkboxes.filter(function (checkbox) {
+            return checkbox.checked;
+        });
+    }
+
+    function updateDisplay() {
+
+        const selected = getSelectedCustomers();
+
+        selectedCount.textContent = selected.length;
+
+        const openedCount = selected.filter(function (checkbox) {
+            return openedCustomers.has(checkbox);
+        }).length;
+
+        progress.textContent =
+            "Opened: " + openedCount + " / " + selected.length;
+
+        nextButton.disabled =
+            selected.length === 0 || openedCount === selected.length;
+
+        selectAll.checked =
+            checkboxes.length > 0 &&
+            checkboxes.every(function (checkbox) {
+                return checkbox.checked;
+            });
+
+        selectAll.indeterminate =
+            selected.length > 0 &&
+            selected.length < checkboxes.length;
+    }
+
+    selectAll.addEventListener("change", function () {
+
+        checkboxes.forEach(function (checkbox) {
+            checkbox.checked = selectAll.checked;
+        });
+
+        openedCustomers.clear();
+        updateDisplay();
+    });
+
+    checkboxes.forEach(function (checkbox) {
+
+        checkbox.addEventListener("change", function () {
+            openedCustomers.clear();
+            updateDisplay();
+        });
+
+    });
+
+    nextButton.addEventListener("click", function () {
+
+        const selected = getSelectedCustomers();
+
+        const nextCustomer = selected.find(function (checkbox) {
+            return !openedCustomers.has(checkbox);
+        });
+
+        if (!nextCustomer) {
+            alert("All selected WhatsApp messages have been opened.");
+            updateDisplay();
+            return;
+        }
+
+        const whatsappLink = nextCustomer.dataset.whatsapp;
+
+        const newWindow = window.open(
+            whatsappLink,
+            "_blank"
+        );
+
+        if (!newWindow) {
+            alert(
+                "Your browser blocked the WhatsApp tab. " +
+                "Please allow pop-ups for this website and try again."
+            );
+            return;
+        }
+
+        openedCustomers.add(nextCustomer);
+        updateDisplay();
+
+    });
+
+    resetButton.addEventListener("click", function () {
+
+        openedCustomers.clear();
+        updateDisplay();
+
+    });
+
+    updateDisplay();
+
+});
+</script>
+
+</body>
+</html>

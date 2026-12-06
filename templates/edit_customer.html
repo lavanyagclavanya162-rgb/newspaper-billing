@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Customer | Newspaper Billing</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+            padding: 30px;
+            color: #263248;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            color: #172b4d;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dce1eb;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        .newspaper-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 12px 0;
+        }
+
+        .newspaper-option input {
+            width: auto;
+        }
+
+        .newspaper-option label {
+            margin: 0;
+            font-weight: normal;
+        }
+
+        button {
+            background: #172b4d;
+            color: white;
+            border: none;
+            padding: 13px 22px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #294c7d;
+        }
+
+        .cancel {
+            margin-left: 15px;
+            color: #315b9b;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Edit Customer Details</h2>
+
+    <form method="POST">
+
+        <div class="form-group">
+            <label>Customer Name</label>
+            <input type="text" name="customer_name"
+                   value="{{ customer[1] }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Mobile Number</label>
+            <input type="text" name="mobile_number"
+                   value="{{ customer[2] }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Address</label>
+            <textarea name="address" rows="3" required>{{ customer[3] or '' }}</textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Delivery Area</label>
+            <select name="area_id" required>
+                <option value="">Select Area</option>
+
+                {% for area in areas %}
+                <option value="{{ area[0] }}"
+                    {% if customer[4] == area[0] %}selected{% endif %}>
+                    {{ area[1] }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Monthly Rate (₹)</label>
+            <input type="number" name="monthly_rate"
+                   value="{{ customer[5] }}"
+                   readonly>
+        </div>
+
+        <div class="form-group">
+            <label>Joining Date</label>
+            <input type="date" name="joining_date"
+                   value="{{ customer[6].strftime('%Y-%m-%d') if customer[6] else '' }}"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Newspapers</label>
+
+            {% for newspaper in newspapers %}
+            <div class="newspaper-option">
+                <input type="checkbox"
+                       name="newspapers"
+                       value="{{ newspaper[0] }}"
+                       id="paper{{ newspaper[0] }}"
+                       {% if newspaper[0] in selected_newspapers %}checked{% endif %}>
+
+                <label for="paper{{ newspaper[0] }}">
+                    {{ newspaper[1] }} - ₹{{ newspaper[2] }}
+                </label>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="form-group">
+            <label>Status</label>
+
+            <select name="status">
+                <option value="Active"
+                    {% if customer[7] == 'Active' %}selected{% endif %}>
+                    Active
+                </option>
+
+                <option value="Inactive"
+                    {% if customer[7] == 'Inactive' %}selected{% endif %}>
+                    Inactive
+                </option>
+            </select>
+        </div>
+
+        <button type="submit">Update Customer</button>
+
+        <a href="{{ url_for('customers') }}" class="cancel">Cancel</a>
+
+    </form>
+
+</div>
+
+</body>
+</html>

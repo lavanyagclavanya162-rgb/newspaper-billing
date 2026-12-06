@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Newspaper | Newspaper Billing</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+            color: #263248;
+            padding: 35px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 50px auto;
+        }
+
+        .panel {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            color: #172b4d;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dce1eb;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        button {
+            background: #172b4d;
+            color: white;
+            border: none;
+            padding: 13px 24px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #294c7d;
+        }
+
+        .cancel {
+            margin-left: 15px;
+            color: #315b9b;
+            text-decoration: none;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="panel">
+
+        <h2>Edit Newspaper</h2>
+
+        <form method="POST">
+
+            <div class="form-group">
+                <label>Newspaper Name</label>
+
+                <input
+                    type="text"
+                    name="newspaper_name"
+                    value="{{ newspaper[1] }}"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label>Monthly Price (₹)</label>
+
+                <input
+                    type="number"
+                    name="monthly_price"
+                    value="{{ newspaper[2] }}"
+                    min="0.01"
+                    step="0.01"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label>Status</label>
+
+                <select name="status" required>
+
+                    <option value="Active"
+                        {% if newspaper[3] == 'Active' %}selected{% endif %}>
+                        Active
+                    </option>
+
+                    <option value="Inactive"
+                        {% if newspaper[3] == 'Inactive' %}selected{% endif %}>
+                        Inactive
+                    </option>
+
+                </select>
+            </div>
+
+            <button type="submit">Update Newspaper</button>
+
+            <a href="{{ url_for('newspapers') }}" class="cancel">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

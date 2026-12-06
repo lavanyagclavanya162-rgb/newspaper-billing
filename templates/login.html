@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Owner Login | Newspaper Billing</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="login-left">
+            <div class="brand">
+                <div class="brand-icon">N</div>
+                <h2>Newspaper Billing</h2>
+            </div>
+
+            <div class="welcome-text">
+                <h1>Manage your newspaper business smarter.</h1>
+                <p>
+                    Manage customers, delivery areas, monthly bills
+                    and payments from one simple dashboard.
+                </p>
+            </div>
+
+            <div class="login-footer">
+                Smart billing. Simple management.
+            </div>
+        </div>
+
+        <div class="login-right">
+
+            <div class="login-form">
+
+                <h2>Welcome Back!</h2>
+                <p class="subtitle">Please sign in to your owner account.</p>
+
+                <form method="POST" action="/login">
+
+                    <label>Username</label>
+                    <input
+                        type="text"
+                        name="username"
+                        placeholder="Enter your username"
+                        required
+                    >
+
+                    <label>Password</label>
+                    <input
+                        type="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                    <button type="submit">Sign In</button>
+
+                </form>
+
+                <p class="secure-text">
+                    Secure Owner Access
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
